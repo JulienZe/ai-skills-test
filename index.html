@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>晨光咖啡 · Morning Light Coffee</title>
+  <meta name="description" content="晨光咖啡 — 在城市的清晨，用一杯手冲唤醒感官。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Hallmark · genre: editorial · macrostructure: Long Document · theme: Garden
+     * nav: N6 Newspaper masthead · footer: Ft1+ Mast-headed (enhanced)
+     * enrichment: E3 inline photography (Tier C) · motion: cut
+     */
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      overflow-x: clip;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+      max-width: 18ch;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      margin-block-end: var(--space-sm);
+      font-variant: all-small-caps;
+      letter-spacing: 0.1em;
+      font-weight: 400;
+      color: var(--color-muted);
+    }
+
+    h3 {
+      font-size: var(--text-md);
+      margin-block-end: var(--space-xs);
+    }
+
+    p {
+      max-width: 65ch;
+      margin-block-end: var(--space-md);
+    }
+
+    a {
+      color: var(--color-accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    a:hover { text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+
+    /* ── Nav — N6 Newspaper masthead ── */
+    .nav {
+      padding-block: var(--space-sm);
+      border-bottom: 1px solid var(--color-rule);
+      text-align: center;
+    }
+    .nav__issue {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      font-variant: all-small-caps;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+      margin-block-end: var(--space-xs);
+    }
+    .nav__wordmark {
+      font-family: var(--font-wordmark);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--color-ink);
+      text-decoration: none;
+    }
+    .nav__wordmark:hover { text-decoration: none; color: var(--color-ink); }
+    .nav__links {
+      margin-block-start: var(--space-xs);
+      display: flex;
+      justify-content: center;
+      gap: var(--space-md);
+      font-size: var(--text-sm);
+      font-variant: all-small-caps;
+      letter-spacing: 0.08em;
+    }
+    .nav__links a {
+      color: var(--color-neutral);
+      text-decoration: none;
+    }
+    .nav__links a:hover { color: var(--color-ink); }
+    .nav__rule {
+      border: none;
+      border-top: 2px solid var(--color-ink);
+      margin-block-start: var(--space-sm);
+    }
+
+    /* ── Prose layout ── */
+    .prose {
+      max-width: 65ch;
+      margin-inline: auto;
+      padding-inline: var(--space-md);
+      padding-block: var(--space-3xl) var(--space-2xl);
+    }
+
+    .prose .lede {
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      line-height: 1.5;
+      color: var(--color-neutral);
+      margin-block-end: var(--space-lg);
+      max-width: 50ch;
+    }
+
+    .inline-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: var(--text-md);
+      margin-block-start: var(--space-xl);
+      margin-block-end: var(--space-sm);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Figure (inline images) ── */
+    figure {
+      margin-block: var(--space-lg);
+      max-width: 100%;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+    figure.small {
+      max-width: 28ch;
+    }
+    figure.medium {
+      max-width: 40ch;
+    }
+    figcaption {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-muted);
+      margin-block-start: var(--space-xs);
+      line-height: 1.5;
+    }
+
+    /* ── Divider ornament ── */
+    .ornament {
+      text-align: center;
+      color: var(--color-rule);
+      font-size: var(--text-lg);
+      margin-block: var(--space-2xl);
+      user-select: none;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding-block: var(--space-3xl);
+      padding-inline: var(--space-md);
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+    .hero h1 {
+      color: var(--color-ink);
+    }
+    .hero__sub {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-neutral);
+      margin-block-start: var(--space-sm);
+      max-width: 45ch;
+      line-height: 1.65;
+    }
+
+    /* ── Blockquote ── */
+    blockquote {
+      border-inline-start: 2px solid var(--color-accent);
+      padding-inline-start: var(--space-md);
+      margin-block: var(--space-lg);
+      font-style: italic;
+      color: var(--color-neutral);
+      max-width: 55ch;
+    }
+    blockquote cite {
+      display: block;
+      font-style: normal;
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+      margin-block-start: var(--space-xs);
+    }
+
+    /* ── Menu section ── */
+    .menu-list {
+      list-style: none;
+      margin-block: var(--space-md);
+    }
+    .menu-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-block: var(--space-xs);
+      border-bottom: 1px solid var(--color-rule);
+      max-width: 40ch;
+    }
+    .menu-list li:last-child { border-bottom: none; }
+    .menu-list .item-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+    .menu-list .item-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--color-rule);
+      margin-inline: var(--space-xs);
+      min-width: var(--space-md);
+    }
+    .menu-list .item-price {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-neutral);
+      white-space: nowrap;
+    }
+
+    /* ── Visit info ── */
+    .visit-info {
+      margin-block: var(--space-md);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-xs) var(--space-lg);
+      font-size: var(--text-base);
+    }
+    .visit-info dt {
+      font-family: var(--font-display);
+      font-variant: all-small-caps;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+    }
+    .visit-info dd {
+      color: var(--color-ink);
+    }
+
+    /* ── Footer — Ft1+ Mast-headed (enhanced) ── */
+    .footer {
+      border-top: 1px solid var(--color-rule);
+      padding-block: var(--space-2xl) var(--space-xl);
+      padding-inline: var(--space-md);
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+    .footer__closing {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--text-base);
+      color: var(--color-neutral);
+      margin-block-end: var(--space-lg);
+    }
+    .footer__brand {
+      margin-block-end: var(--space-lg);
+    }
+    .footer__wordmark {
+      font-family: var(--font-wordmark);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--color-ink);
+    }
+    .footer__tagline {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-neutral);
+      margin-block-start: var(--space-xs);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-block-end: var(--space-xl);
+      font-size: var(--text-sm);
+    }
+    .footer__col-title {
+      font-family: var(--font-display);
+      font-variant: all-small-caps;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      margin-block-end: var(--space-xs);
+    }
+    .footer__col ul {
+      list-style: none;
+    }
+    .footer__col li {
+      margin-block-end: var(--space-xs);
+    }
+    .footer__col a {
+      color: var(--color-neutral);
+      text-decoration: none;
+    }
+    .footer__col a:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
+    .footer__col p {
+      color: var(--color-neutral);
+      margin-block-end: var(--space-xs);
+      max-width: none;
+    }
+    .footer__bottom {
+      border-top: 1px solid var(--color-rule);
+      padding-block-start: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .footer__copyright {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-muted);
+    }
+    .footer__social {
+      display: flex;
+      gap: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+    .footer__social a {
+      color: var(--color-neutral);
+      text-decoration: none;
+    }
+    .footer__social a:hover {
+      color: var(--color-ink);
+    }
+
+    @media (max-width: 40rem) {
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .footer__bottom {
+        flex-direction: column;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (min-width: 40rem) {
+      .hero { padding-block: var(--space-4xl); }
+      .prose { padding-block: var(--space-4xl) var(--space-3xl); }
+    }
+
+    @media (max-width: 40rem) {
+      .nav__links { gap: var(--space-sm); }
+      .visit-info { grid-template-columns: 1fr; gap: var(--space-xs); }
+      .visit-info dt { margin-block-end: 0; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a:hover { color: var(--color-ink); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav — N6 Newspaper masthead -->
+  <nav class="nav" aria-label="主导航">
+    <div class="nav__issue">Vol. III · No. 7 · 2026</div>
+    <a href="#" class="nav__wordmark">晨光咖啡</a>
+    <div class="nav__links">
+      <a href="#story">故事</a>
+      <a href="#menu">菜单</a>
+      <a href="#visit">到访</a>
+    </div>
+    <hr class="nav__rule">
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <h1>周六，清晨六点十四分。豆子在午夜进了烘箱。</h1>
+    <p class="hero__sub">晨光咖啡，藏在老城区梧桐树下的一间小店。我们相信好咖啡不需要解释——它自己会说话。</p>
+  </header>
+
+  <!-- Story -->
+  <article class="prose" id="story">
+    <h2>关于我们</h2>
+
+    <p class="lede">不是连锁，不是网红打卡点，只是一间认真做咖啡的铺子。</p>
+
+    <p>2019年的一个雨天，我们在街角发现了一台被遗弃的Probat烘豆机。锈迹斑斑，但机械结构完好。我们把它搬回来，花了三个月修复，然后开始烘第一批豆子——埃塞俄比亚耶加雪菲，日晒处理。</p>
+
+    <p>那一批豆子有蓝莓和茉莉花的香气。我们没有做什么营销，只是把豆子放在吧台上，附一张手写卡片："试试这个。"来的人闻了，喝了，然后第二天又来了。</p>
+
+    <figure class="medium">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="咖啡师正在手冲咖啡，热水缓缓注入滤杯" width="800" height="533" loading="lazy">
+      <figcaption>手冲咖啡，水温 92°C，注水时间 3 分 20 秒。</figcaption>
+    </figure>
+
+    <p class="inline-heading">关于烘焙</p>
+
+    <p>我们只用精品级生豆，小批量烘焙。每一批豆子都有自己的烘焙曲线——不是统一参数，而是根据豆子的密度、含水率和风味目标来调整。浅烘保留产地风味，中烘发展甜感，深烘只在客人要求时才做。</p>
+
+    <figure class="small">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="新鲜烘焙的咖啡豆，呈现深棕色光泽" width="600" height="400" loading="lazy">
+      <figcaption>刚出炉的耶加雪菲，浅烘。</figcaption>
+    </figure>
+
+    <blockquote>
+      "咖啡是一种农产品，不是工业品。尊重它的来源，它会回报你。"
+      <cite>— 林师傅，晨光咖啡创始人</cite>
+    </blockquote>
+
+    <p>我们的吧台是开放的。你可以看到咖啡师怎样布粉、怎样控流、怎样在拉花时屏住呼吸。我们不藏任何东西。如果你好奇，问就是了。</p>
+
+    <div class="ornament">❧</div>
+
+    <p class="inline-heading">关于空间</p>
+
+    <p>十二张桌子，一面落地窗，梧桐树的影子落在木地板上。没有背景音乐——我们觉得咖啡机的声音就是最好的配乐。冬天有暖气，夏天有风扇。没有WiFi密码，但我们不介意你待一下午。</p>
+
+    <figure class="medium">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="阳光透过落地窗洒进咖啡馆，梧桐树影映在木地板上" width="800" height="533" loading="lazy">
+      <figcaption>午后的晨光咖啡，阳光和梧桐树是最好的装饰。</figcaption>
+    </figure>
+
+    <p>墙上挂着本地摄影师的作品，每季度更换。不是装饰，是我们的邻居在用另一种语言讲述这座城市。</p>
+  </article>
+
+  <!-- Menu -->
+  <article class="prose" id="menu">
+    <h2>今日菜单</h2>
+
+    <p class="lede">价格实在，品质不打折。豆子每周轮换，以吧台黑板为准。</p>
+
+    <h3 class="inline-heading">手冲</h3>
+    <ul class="menu-list">
+      <li>
+        <span class="item-name">埃塞俄比亚 耶加雪菲</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 38</span>
+      </li>
+      <li>
+        <span class="item-name">哥伦比亚 慧兰</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 35</span>
+      </li>
+      <li>
+        <span class="item-name">肯尼亚 AA</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 42</span>
+      </li>
+    </ul>
+
+    <h3 class="inline-heading">意式</h3>
+    <ul class="menu-list">
+      <li>
+        <span class="item-name">浓缩 Espresso</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 22</span>
+      </li>
+      <li>
+        <span class="item-name">拿铁 Latte</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 32</span>
+      </li>
+      <li>
+        <span class="item-name">澳白 Flat White</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 34</span>
+      </li>
+    </ul>
+
+    <h3 class="inline-heading">甜点</h3>
+    <ul class="menu-list">
+      <li>
+        <span class="item-name">巴斯克蛋糕</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 28</span>
+      </li>
+      <li>
+        <span class="item-name">肉桂卷</span>
+        <span class="item-dots"></span>
+        <span class="item-price">¥ 18</span>
+      </li>
+    </ul>
+  </article>
+
+  <!-- Visit -->
+  <article class="prose" id="visit">
+    <h2>到访我们</h2>
+
+    <p class="lede">不难找，但需要你走几步。好的东西都藏在巷子里。</p>
+
+    <dl class="visit-info">
+      <dt>地址</dt>
+      <dd>老城区梧桐路 42 号</dd>
+      <dt>营业时间</dt>
+      <dd>周一至周五 7:00 — 19:00<br>周末 8:00 — 18:00</dd>
+      <dt>电话</dt>
+      <dd>0571-8888-4242</dd>
+    </dl>
+
+    <p>地铁二号线梧桐路站 B 出口，步行三分钟。门口有一棵老梧桐树，树下有块手写黑板——看到黑板就到了。</p>
+  </article>
+
+  <!-- Footer — Ft1+ Mast-headed (enhanced) -->
+  <footer class="footer">
+    <p class="footer__closing">谢谢你的阅读。我们吧台上见。</p>
+
+    <div class="footer__brand">
+      <p class="footer__wordmark">晨光咖啡</p>
+      <p class="footer__tagline">用一杯手冲唤醒感官。</p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <p class="footer__col-title">导航</p>
+        <ul>
+          <li><a href="#story">故事</a></li>
+          <li><a href="#menu">菜单</a></li>
+          <li><a href="#visit">到访</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__col-title">到访</p>
+        <p>老城区梧桐路 42 号</p>
+        <p>周一至周五 7:00 — 19:00</p>
+        <p>周末 8:00 — 18:00</p>
+        <p>0571-8888-4242</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__col-title">关注我们</p>
+        <ul>
+          <li><a href="#">微信公众号</a></li>
+          <li><a href="#">小红书</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">© 2026 晨光咖啡 · Morning Light Coffee</p>
+      <div class="footer__social">
+        <a href="#">隐私政策</a>
+        <a href="#">联系我们</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
